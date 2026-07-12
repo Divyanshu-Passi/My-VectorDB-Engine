@@ -107,18 +107,18 @@ git --version
 4. Open **PowerShell** and pull the two required models:
 
 ```powershell
-ollama pull nomic-embed-text
+"%LOCALAPPDATA%\Programs\Ollama\ollama.exe" pull nomic-embed-text
 ```
 *(~274 MB — this is the embedding model)*
 
 ```powershell
-ollama pull llama3.2
+"%LOCALAPPDATA%\Programs\Ollama\ollama.exe" pull llama3.2
 ```
 *(~2 GB — this is the language model)*
 
 5. Verify Ollama is running:
 ```powershell
-ollama list
+"%LOCALAPPDATA%\Programs\Ollama\ollama.exe" list
 ```
 You should see both models listed.
 
@@ -144,7 +144,7 @@ cd VectorDB
 Inside the `VectorDB` folder, run:
 
 ```powershell
-g++ -std=c++17 -O2 main.cpp -o db -lws2_32
+g++ -std=c++17 -O2 -D_WIN32_WINNT=0x0A00 main.cpp -o db -lws2_32
 ```
 
 This produces `db.exe`. It takes about 10–20 seconds.
@@ -160,13 +160,13 @@ This produces `db.exe`. It takes about 10–20 seconds.
 
 **Terminal 1** — Start Ollama (if not already running):
 ```powershell
-ollama serve
+"%LOCALAPPDATA%\Programs\Ollama\ollama.exe" serve
 ```
 *(If Ollama is already in the system tray, skip this)*
 
 **Terminal 2** — Start the VectorDB server:
 ```powershell
-./db
+db
 ```
 
 You should see:
